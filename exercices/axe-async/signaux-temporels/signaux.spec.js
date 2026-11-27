@@ -19,7 +19,6 @@ describe('signaux temporels', () => {
     const callback = jest.fn();
 
     runLater(callback, 1000);
-
     expect(callback).not.toHaveBeenCalled();
     jest.advanceTimersByTime(999);
     expect(callback).not.toHaveBeenCalled();
