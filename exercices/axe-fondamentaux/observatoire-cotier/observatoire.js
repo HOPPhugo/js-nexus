@@ -11,14 +11,14 @@ export function dataType(value) {
  * Indique si le comptage vaut undefined.
  */
 export function isNotTransmitted(count) {
-  return typeof count == "undefined";
+  return typeof count === "undefined";
 }
 
 /**
  * Indique si le comptage vaut null.
  */
 export function isOffline(count) {
-  return count == null && typeof count != "undefined";
+  return count === null && typeof count !== "undefined";
 }
 
 /**
@@ -26,7 +26,7 @@ export function isOffline(count) {
  * différent de undefined et de null.
  */
 export function hasBirdCount(count) {
-  return count != null && typeof count != "undefined";
+  return count != null && typeof count !== "undefined";
 }
 
 /**
@@ -35,9 +35,9 @@ export function hasBirdCount(count) {
  */
 export function totalBirds(northCount, southCount) {
   let localNorthCount =
-    northCount != null && typeof northCount != "undefined" ? northCount : 0;
+    northCount !== null && typeof northCount !== "undefined" ? northCount : 0;
   let localSouthCount =
-    southCount != null && typeof southCount != "undefined" ? southCount : 0;
+    southCount !== null && typeof southCount !== "undefined" ? southCount : 0;
 
   return localNorthCount + localSouthCount;
 }
@@ -46,5 +46,5 @@ export function totalBirds(northCount, southCount) {
  * Indique si la hauteur est de type number et n'est pas NaN.
  */
 export function isValidWaveHeight(height) {
-  return typeof height == "number" && !isNaN(height);
+  return typeof height === "number" && !isNaN(height);
 }
