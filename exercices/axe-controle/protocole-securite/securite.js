@@ -54,7 +54,7 @@ export function safeGateCheck(code) {
 export function countValidAttempts(text) {
   let numberOfValidedTry = 0;
   for (let char of text) {
-    if (char == "A" || char == "B") numberOfValidedTry++;
+    if (char === "A" || char === "B") numberOfValidedTry++;
   }
   return numberOfValidedTry;
 }
@@ -66,11 +66,11 @@ export function attemptsBeforeLock(sequence) {
   let iterations = 0;
   let numberOfWrong = 0;
   for (let char of sequence) {
-    if (char == "X") {
+    if (char === "X") {
       numberOfWrong++;
     }
     iterations++;
-    if (numberOfWrong == 3) {
+    if (numberOfWrong === 3) {
       return iterations;
     }
   }
