@@ -1,6 +1,8 @@
 // @ts-check
 
 /**
+ * @param {*} callback - Fonction appelée après que le "delay" sois écoulé.
+ * @param {Int32Array} delay - Délai en ms avant appelle du callback.
  * Exécute un callback après un délai.
  */
 export function runLater(callback, delay) {
@@ -8,7 +10,9 @@ export function runLater(callback, delay) {
 }
 
 /**
- * @param message le message 
+ * @param {Int32Array} message -  le message qui sera délayé.
+ * @param {Int32Array} delay - Délai en ms avant envoie du message.
+ * @param {*} callback - Fonction appelée après que le "delay" sois écoulé.
  * Transmet un message à un callback après un délai.
  */
 export function sendSignal(message, delay, callback) {
@@ -16,9 +20,9 @@ export function sendSignal(message, delay, callback) {
 }
 
 /**
- * @param value valeure qui sera doublée
- * @param delay Le delay avant l'envoie de la valeure doublée.
- * @param callback Foncion qui sera appellé à la fin du Timeout.
+ * @param {Int32Array} value - valeure qui sera doublée
+ * @param {Int32Array} delay - Délai en ms avant l'envoie de la valeure doublée.
+ * @param {*} callback - Fonction appelée après que le "delay" sois écoulé.
  * Double une valeur puis la transmet à un callback après un délai.
  */
 export function doubleLater(value, delay, callback) {
@@ -26,9 +30,9 @@ export function doubleLater(value, delay, callback) {
 }
 
 /**
- * @param name Le nom de la chose qui est prête
- * @param delay Le delay avant l'envoie du statut reconstruit
- * @param callback Foncion qui sera appellé à la fin du Timeout.
+ * @param {string} name - Le nom de la chose qui est prête.
+ * @param {Int32Array} delay - Délai en ms avant l'envoie du message reconstruit.
+ * @param {*} callback - Fonction appelée après que le "delay" sois écoulé.
  * Construit un statut puis le transmet après un délai.
  */
 export function delayedStatus(name, delay, callback) {
