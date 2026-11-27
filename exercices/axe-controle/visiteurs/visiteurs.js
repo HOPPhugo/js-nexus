@@ -54,16 +54,24 @@ export function isTrusted(university, title) {
  * Construit le message d'accueil selon l'université et le titre.
  */
 export function welcomeMessage(university, title) {
-  if (!isKnownUniversity(university))
+  if (isKnownUniversity(university) == false)
     return "Université inconnue"
   else if (titleLevel(title) == 0)
     return "Titre inconnu"
-  else if ((requiresMaster(university) && titleLevel(title) == 2 ))
+  else if ((requiresMaster(university) && titleLevel(title) == 1 )){
+    return "Master requis"
+  }
+  return "Bienvenue dans la Citadelle"
+
 }
 
 /**
  * Vérifie que tous les visiteurs sont fiables.
  */
 export function allTrusted(universities, titles) {
-  // TODO
+  for (let i = 0; i < universities.length; i++){
+    if (!isTrusted(universities[i], titles[i]))
+      return false;
+  }
+  return true;
 }
