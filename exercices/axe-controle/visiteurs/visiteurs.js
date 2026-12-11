@@ -11,17 +11,19 @@ export const UNIVERSITIES = [
 export const MASTER_REQUIRED = ["Institut Lovelace", "École Dijkstra"];
 
 /**
- * Indique si une université est connue.
+ * @param {string} university - Le nom de l'université.
+ * @return {boolean} 'true' : university fait partie de la liste des universiés reconnues, sinon 'false'.
  */
 export function isKnownUniversity(university) {
   for (let uni of UNIVERSITIES) {
-    if (uni == university) return true;
+    if (uni === university) return true;
   }
   return false;
 }
 
 /**
- * Convertit un titre en niveau numérique.
+ * @param {string} title - Le titre de graduation.
+ * @returns {Int32Array} 1 : Le titre est bachelor | 2 : Le titre est Master | 0 : Autre.
  */
 export function titleLevel(title) {
   switch (title) {
@@ -35,30 +37,41 @@ export function titleLevel(title) {
 }
 
 /**
- * Indique si une université exige un Master.
+ * @param {string} title - Le titre de graduation.
+ * @return {boolean} La fonction retourne true si university figure dans la liste des université qui require un master.
  */
 export function requiresMaster(university) {
-  return MASTER_REQUIRED.find((element) => element == university)
+  return MASTER_REQUIRED.find((element) => element === university)
     ? true
     : false;
 }
 
 /**
- * Indique si un visiteur est considéré comme fiable.
+ * @param {string} university - Le nom de l'université.
+ * @param {string} title - Le titre de graduation.
+ * @return {boolean} 'true' si un visiteurs est digne de confience ce qui entend toutes ces conditions : 
+ * son université est reconnue ;
+ * son titre est au moins un Bachelor ;
+ * si son université exige un Master, son titre est un Master.
+ * Sinon 'false';
  */
 export function isTrusted(university, title) {
   return ((isKnownUniversity(university) && !requiresMaster(university) && titleLevel(title) != 0) || (requiresMaster(university) && titleLevel(title) == 2 )) 
   }
 
 /**
- * Construit le message d'accueil selon l'université et le titre.
+ * @param {string} university - Le nom de l'université.
+ * @param {string} title - Le titre de graduation.
+ * @returns {string} - "Université inconnue" si l'université ne fait pas partie de la liste des universitées connues.
+ * - "Titre inconnue" si le titre ne fait pas parti de la liste des titres connus.
+ * - "Master requis" si l'université fait parti de la liste des universités nécessecitant d'un master mais que le titre n'est pas master.
  */
 export function welcomeMessage(university, title) {
-  if (isKnownUniversity(university) == false)
+  if (isKnownUniversity(university) === false)
     return "Université inconnue"
-  else if (titleLevel(title) == 0)
+  else if (titleLevel(title) === 0)
     return "Titre inconnu"
-  else if ((requiresMaster(university) && titleLevel(title) == 1 )){
+  else if ((requiresMaster(university) && titleLevel(title) === 1 )){
     return "Master requis"
   }
   return "Bienvenue dans la Citadelle"
@@ -66,7 +79,9 @@ export function welcomeMessage(university, title) {
 }
 
 /**
- * Vérifie que tous les visiteurs sont fiables.
+ * @param {Array} universities - Une liste / tableau d'universités.
+ * @param {Array} titles - Une liste / tableau de titres.
+ * @return {boolean} true si tous les visiteurs sont dignes de confiance, sinon false.
  */
 export function allTrusted(universities, titles) {
   for (let i = 0; i < universities.length; i++){
