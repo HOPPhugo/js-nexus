@@ -6,7 +6,7 @@ export const MAX_DRONES_PER_CORRIDOR = 5;
  * Valide une altitude autorisée.
  */
 export function validateAltitude(altitude) {
-  if (altitude == 50 || altitude == 100  || altitude == 150)
+  if (altitude === 50 || altitude === 100  || altitude === 150)
     return altitude
   throw new Error(`Altitude interdite : ${altitude} m`)
 }
@@ -17,7 +17,7 @@ export function validateAltitude(altitude) {
 export function countAtAltitude(altitudes, altitude) {
   let numberOfFly = 0;
   for (let drone of altitudes){
-    numberOfFly = (drone == altitude) ? numberOfFly++ : numberOfFly
+    numberOfFly = (drone === altitude) ? numberOfFly += 1 : numberOfFly
   }
   return numberOfFly
 }
@@ -29,10 +29,10 @@ export function checkCorridor(altitudes, altitude) {
   
   let numberOfFly = 0;
   for (let drone of altitudes){
-     numberOfFly = (drone == altitude) ? numberOfFly++ : numberOfFly 
+     numberOfFly += (drone === altitude) ? 1 : 0 
   }
   if (numberOfFly > MAX_DRONES_PER_CORRIDOR)
-    throw new Error(`Collision à ${100} m`)
+    throw new Error(`Collision à ${altitude} m`)
   return numberOfFly
 }
 
@@ -41,13 +41,24 @@ export function checkCorridor(altitudes, altitude) {
  */
 export function checkAirspace(altitudes) {
   for (let altitude of altitudes){
-    
+    if (validateAltitude(altitude) != altitude){
+      return "non2"
+    }
+      
   }
+  if (checkCorridor(altitudes, 50) >= 0 && checkCorridor(altitudes, 100) >= 0 && checkCorridor(altitudes, 150) >= 0){
+    return "Espace aérien sûr";}
+  return "non"
 }
 
 /**
  * Produit un rapport sans propager les erreurs de validation.
  */
 export function airspaceReport(altitudes) {
-  // TODO
+  try {
+    return checkAirspace(altitudes);
+  }
+  catch ({name, message}){
+    return `Alerte : ${message}`
+  }
 }
