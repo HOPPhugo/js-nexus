@@ -4,28 +4,32 @@
  * Additionne un nombre variable de fragments d'énergie.
  */
 export function sumFragments(...fragments) {
-  // TODO
+  let nbr = 0;
+  for (let i of fragments){
+    nbr += i
+  }
+  return nbr
 }
 
 /**
  * Compte le nombre de fragments reçus.
  */
 export function countFragments(...fragments) {
-  // TODO
+  return fragments.length
 }
 
 /**
  * Calcule la moyenne des fragments reçus.
  */
 export function averageFragments(...fragments) {
-  // TODO
+  return (sumFragments(...fragments) / countFragments(...fragments))
 }
 
 /**
  * Ajoute la somme des fragments à une valeur de base.
  */
 export function totalWithBase(base, ...fragments) {
-  // TODO
+  return sumFragments(base, ...fragments)
 }
 
 /**
