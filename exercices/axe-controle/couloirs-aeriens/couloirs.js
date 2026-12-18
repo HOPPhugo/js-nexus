@@ -1,6 +1,7 @@
 // @ts-check
 
 export const MAX_DRONES_PER_CORRIDOR = 5;
+const ALTITUDES = [50, 100, 150];
 
 /**
  * @param {Number} altitude - l'altitude qui doit être vérifiée
@@ -9,14 +10,13 @@ export const MAX_DRONES_PER_CORRIDOR = 5;
  */
 export function validateAltitude(altitude) {
   switch (altitude) {
-    case 50:
+    case ALTITUDES[0]:
       return altitude;
-    case 100:
+    case ALTITUDES[1]:
       return altitude;
-    case 150:
+    case ALTITUDES[2]:
       return altitude;
   }
-  if (altitude === 50 || altitude === 100 || altitude === 150) return altitude;
   throw new Error(`Altitude interdite : ${altitude} m`);
 }
 
@@ -42,7 +42,7 @@ export function countAtAltitude(altitudes, altitude) {
  */
 export function checkCorridor(altitudes, altitude) {
   let numberOfFly = 0;
-  for (let drone of altitudes) {
+  for (const drone of altitudes) {
     numberOfFly += drone === altitude ? 1 : 0;
   }
   if (numberOfFly > MAX_DRONES_PER_CORRIDOR) {
@@ -60,9 +60,9 @@ export function checkAirspace(altitudes) {
   for (let altitude of altitudes) {
     validateAltitude(altitude);
   }
-  checkCorridor(altitudes, 50);
-  checkCorridor(altitudes, 100);
-  checkCorridor(altitudes, 150);
+  for (const level of ALTITUDES) {
+    checkCorridor(altitudes, level);
+  }
   return "Espace aérien sûr";
 }
 
