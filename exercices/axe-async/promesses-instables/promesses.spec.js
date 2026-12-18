@@ -1,41 +1,42 @@
-import { describe, expect, jest, test } from '@jest/globals';
-import {
-  createSignal,
-  delayValue,
-  checkTemporalCode,
-  prepareMessage,
-  safeTemporalCode,
-} from './promesses.js';
+import { afterEach, describe, expect, jest, test } from "@jest/globals";
+import { createSignal, delayValue, checkTemporalCode, prepareMessage, safeTemporalCode } from "./promesses.js";
 
-describe('promesses', () => {
-  test('createSignal retourne une promesse résolue', async () => {
-    await expect(createSignal('NEXUS')).resolves.toBe('NEXUS');
-  });
-
-  test('delayValue résout la valeur après le délai', async () => {
-    jest.useFakeTimers();
-
-    const promise = delayValue(42, 500);
-    jest.advanceTimersByTime(500);
-
-    await expect(promise).resolves.toBe(42);
+describe("promesses", () => {
+  afterEach(() => {
     jest.useRealTimers();
   });
 
-  test('checkTemporalCode accepte NYX', async () => {
-    await expect(checkTemporalCode('NYX')).resolves.toBe('Code accepté');
+  test("createSignal retourne une promesse résolue", async () => {
+    await expect(createSignal("NEXUS")).resolves.toBe("NEXUS");
   });
 
-  test('checkTemporalCode rejette les autres codes', async () => {
-    await expect(checkTemporalCode('ADA')).rejects.toThrow('Code refusé');
+  test("delayValue résout la valeur après le délai", async () => {
+    jest.useFakeTimers();
+    const callback = jest.fn();
+
+    delayValue(42, 500).then(callback);
+
+    await jest.advanceTimersByTimeAsync(499);
+    expect(callback).not.toHaveBeenCalled();
+    await jest.advanceTimersByTimeAsync(1);
+    expect(callback).toHaveBeenCalledTimes(1);
+    expect(callback).toHaveBeenCalledWith(42);
   });
 
-  test('prepareMessage transforme la valeur avec then', async () => {
-    await expect(prepareMessage('NEXUS')).resolves.toBe('Signal : NEXUS');
+  test("checkTemporalCode accepte NYX", async () => {
+    await expect(checkTemporalCode("NYX")).resolves.toBe("Code accepté");
   });
 
-  test('safeTemporalCode gère le rejet', async () => {
-    await expect(safeTemporalCode('NYX')).resolves.toBe('Code accepté');
-    await expect(safeTemporalCode('ADA')).resolves.toBe('Code refusé');
+  test("checkTemporalCode rejette les autres codes", async () => {
+    await expect(checkTemporalCode("ADA")).rejects.toThrow("Code refusé");
+  });
+
+  test("prepareMessage transforme la valeur avec then", async () => {
+    await expect(prepareMessage("NEXUS")).resolves.toBe("Signal : NEXUS");
+  });
+
+  test("safeTemporalCode gère le rejet", async () => {
+    await expect(safeTemporalCode("NYX")).resolves.toBe("Code accepté");
+    await expect(safeTemporalCode("ADA")).resolves.toBe("Code refusé");
   });
 });
