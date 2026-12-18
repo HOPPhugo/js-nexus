@@ -1,6 +1,9 @@
 {
   "projectName": "P_BULLE",
-  "me": "Hugo Schweizer",
+  "me": [
+    "Hugo Schweizer",
+    "HOPP_CH"
+  ],
   "journalStartDate": null,
   "columns": [
     {
@@ -47,5 +50,6 @@
       "duration": 45,
       "status": ""
     }
-  ]
+  ],
+  "numberOfDaysInShortVersion": 3
 }
